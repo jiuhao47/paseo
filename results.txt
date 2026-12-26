@@ -1,0 +1,700 @@
+Paseo 0.22.4 · Linux · Node 22.20.0
+Base  5aee98329683489559c690c54bbb7e9b78ee2ea6
+Patch c0266188749a6d49fcacc0c966bad1f8596f4e19
+
+These runs used synthetic paths and files with an isolated daemon and the mock provider.
+Local checkout prefixes and ANSI colors were removed. The output directory paths
+refer to temporary test artifacts on the test machine. No Playwright traces are shared.
+The screenshot pair comes from the failing test and the final isolated rerun.
+The recording shows a separate interaction check with multiple citations.
+
+
+Baseline with the new regression test and unchanged production code
+===================================================================
+E2E_RECORD_VIDEO=1 npm run test:e2e --workspace=@getpaseo/app -- e2e/browser/assistant-file-links.spec.ts --workers=1 --trace on --grep 'Codex file citation' --output=/tmp/paseo-pr-3158.9wbzJTbT/before
+
+
+> @getpaseo/app@0.22.4 test:e2e
+> playwright test --project=browser e2e/browser/assistant-file-links.spec.ts --workers=1 --trace on --grep Codex file citation --output=/tmp/paseo-pr-3158.9wbzJTbT/before
+
+[metro] Using src/app as the root directory for Expo Router.
+[metro] Waiting on http://localhost:41953
+[metro] An update for expo is available: 57.0.30 → ~57.0.34
+[metro] 14 other packages may need updating. Run npx expo install --check for details.
+[metro] Logs for your project will appear below.
+[metro] | (node:1265492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[metro] | (Use `node --trace-warnings ...` to show where the warning was created)
+[metro] | (node:1265492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[metro] | (Use `node --trace-warnings ...` to show where the warning was created)
+[metro] | (node:1265492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[metro] | (Use `node --trace-warnings ...` to show where the warning was created)
+[metro] Web Bundled 6166ms packages/app/index.ts (4775 modules)
+[metro] Web Bundled 25ms packages/client/dist/daemon-client-relay-e2ee-transport.js (1 module)
+[metro] Web Bundled 126ms packages/app/src/i18n/resources/ar.ts (1 module)
+[metro] Web Bundled 108ms packages/app/src/i18n/resources/es.ts (1 module)
+[metro] Web Bundled 113ms packages/app/src/i18n/resources/fr.ts (1 module)
+[metro] Web Bundled 105ms packages/app/src/i18n/resources/ja.ts (1 module)
+[metro] Web Bundled 117ms packages/app/src/i18n/resources/ko.ts (1 module)
+[metro] Web Bundled 113ms packages/app/src/i18n/resources/pt-BR.ts (1 module)
+[metro] Web Bundled 109ms packages/app/src/i18n/resources/ru.ts (1 module)
+[metro] Web Bundled 104ms packages/app/src/i18n/resources/zh-CN.ts (1 module)
+[metro] Web Bundled 310ms packages/app/src/plugins/lucide-catalog/catalog.ts (1955 modules)
+[metro] Web Bundled 43ms packages/app/src/desktop/attachments/desktop-attachment-store.ts (62 modules)
+[metro] Web Bundled 48ms packages/app/src/desktop/attachments/desktop-attachment-bridge.ts (1 module)
+[metro] Web Bundled 43ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web Bundled 56ms packages/app/src/attachments/native/native-file-attachment-store.ts (18 modules)
+[metro] Web Bundled 12ms packages/highlight/dist/index.js (1 module)
+[metro] Web Bundled 25ms packages/app/src/components/markdown/fence/mermaid/runtime/html.gen.ts (1 module)
+[metro] Web Bundled 23ms node_modules/katex/dist/katex.mjs (1 module)
+[metro] Web Bundled 5ms packages/app/src/components/markdown/katex-styles.web.ts (1 module)
+[metro] Web Bundled 1247ms packages/app/src/agent-embed/index.tsx (3781 modules)
+[metro] Web Bundled 10ms packages/app/src/utils/thinking-tone.native-pcm.ts (1 module)
+[metro] Web Bundled 5ms node_modules/barcode-detector/dist/es/index.js (1 module)
+[metro] Web Bundled 1039ms packages/app/src/components/terminal-pane.tsx (3146 modules)
+[metro] Web Bundled 1103ms packages/app/src/file-pane/pane.tsx (3268 modules)
+[metro] Web Bundled 1022ms packages/app/src/panels/pull-request/content.tsx (3107 modules)
+[metro] Web Bundled 1119ms packages/app/src/panels/diff-panel-content.tsx (3054 modules)
+[metro] Web Bundled 1028ms packages/app/src/plugins/gallery/plugins-screen.tsx (2965 modules)
+[metro] Web Bundled 1096ms packages/app/src/plugins/gallery/plugin-screen.tsx (3139 modules)
+[metro] Web Bundled 1712ms packages/app/src/screens/settings-screen.tsx (3727 modules)
+[e2e] Metro warmed on port 41953
+(node:1265270) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:1270440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1270440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1270440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[e2e] Worker 0 daemon started on port 45675, home: /tmp/paseo-e2e-worker-0-JaUJHr
+[metro] Web Bundled 164ms packages/app/index.ts (1 module)
+[metro] Web Bundled 6ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[e2e] Worker 0 daemon stopped
+  ✘  1 [browser] › e2e/browser/assistant-file-links.spec.ts:178:7 › Assistant file links › opens a Codex file citation with spaces in the directory and filename (14.3s)
+[e2e] Metro stopped
+
+
+  1) [browser] › e2e/browser/assistant-file-links.spec.ts:178:7 › Assistant file links › opens a Codex file citation with spaces in the directory and filename 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('assistant-message')
+    Expected substring: "已生成：中期 报告.md。"
+    Received string:    "已生成：:codex-file-citation{path=\"/tmp/paseo-pr-3158.9wbzJTbT/before/assistant-file-links-Assis-cc9f3--the-directory-and-filename-browser/研究 材料/中期 报告.md\" purpose=\"output\"}。"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for getByTestId('assistant-message')
+        9 × locator resolved to <div data-message-text="true" data-testid="assistant-message" class="css-view-g5y9jx unistyles_1xnymo56z3l ">…</div>
+          - unexpected value "已生成：:codex-file-citation{path="/tmp/paseo-pr-3158.9wbzJTbT/before/assistant-file-links-Assis-cc9f3--the-directory-and-filename-browser/研究 材料/中期 报告.md" purpose="output"}。"
+
+
+      192 |     try {
+      193 |       await openAgentRoute(page, session);
+    > 194 |       await expect(page.getByTestId("assistant-message")).toContainText("已生成：中期 报告.md。");
+          |                                                           ^
+      195 |       await openAssistantMarkdownLink(page, "中期 报告.md");
+      196 |       await expectPreviewText(page, "引用文件已打开");
+      197 |     } finally {
+        at <checkout>/packages/app/e2e/browser/assistant-file-links.spec.ts:194:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/paseo-pr-3158.9wbzJTbT/before/assistant-file-links-Assis-cc9f3--the-directory-and-filename-browser/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: browser-console (text/plain) ────────────────────────────────────────────────────
+    [console:info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+    [console:log] Running application "main" with appParams:
+     {rootTag: #root, hydrate: undefined} 
+    Development-level warnings: ON.
+    Performance optimizations: OFF.
+    [co...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../../../../../../../tmp/paseo-pr-3158.9wbzJTbT/before/assistant-file-links-Assis-cc9f3--the-directory-and-filename-browser/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/paseo-pr-3158.9wbzJTbT/before/assistant-file-links-Assis-cc9f3--the-directory-and-filename-browser/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/paseo-pr-3158.9wbzJTbT/before/assistant-file-links-Assis-cc9f3--the-directory-and-filename-browser/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/paseo-pr-3158.9wbzJTbT/before/assistant-file-links-Assis-cc9f3--the-directory-and-filename-browser/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [browser] › e2e/browser/assistant-file-links.spec.ts:178:7 › Assistant file links › opens a Codex file citation with spaces in the directory and filename 
+npm error Lifecycle script `test:e2e` failed with error:
+npm error code 1
+npm error path <checkout>/packages/app
+npm error workspace @getpaseo/app@0.22.4
+npm error location <checkout>/packages/app
+npm error command failed
+npm error command sh -c playwright test --project=browser e2e/browser/assistant-file-links.spec.ts --workers=1 --trace on --grep 'Codex file citation' --output=/tmp/paseo-pr-3158.9wbzJTbT/before
+
+
+Patched renderer and adjacent file-link regressions
+===================================================
+E2E_RECORD_VIDEO=1 npm run test:e2e --workspace=@getpaseo/app -- e2e/browser/assistant-file-links.spec.ts --workers=1 --trace on --grep 'Codex file citation|opens the non-ASCII file|literal and encoded percent|Korean particle|absolute POSIX assistant file link' --max-failures=1 --output=/tmp/paseo-pr-3158.9wbzJTbT/after
+
+
+> @getpaseo/app@0.22.4 test:e2e
+> playwright test --project=browser e2e/browser/assistant-file-links.spec.ts --workers=1 --trace on --grep Codex file citation|opens the non-ASCII file|literal and encoded percent|Korean particle|absolute POSIX assistant file link --max-failures=1 --output=/tmp/paseo-pr-3158.9wbzJTbT/after
+
+[metro] Using src/app as the root directory for Expo Router.
+[metro] Waiting on http://localhost:37417
+[metro] An update for expo is available: 57.0.30 → ~57.0.34
+[metro] 14 other packages may need updating. Run npx expo install --check for details.
+[metro] Logs for your project will appear below.
+[metro] | (node:1277286) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[metro] | (Use `node --trace-warnings ...` to show where the warning was created)
+[metro] | (node:1277286) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[metro] | (Use `node --trace-warnings ...` to show where the warning was created)
+[metro] Web Bundled 3078ms packages/app/index.ts (4747 modules)
+[metro] Web Bundled 29ms packages/client/dist/daemon-client-relay-e2ee-transport.js (1 module)
+[metro] Web Bundled 16ms packages/app/src/i18n/resources/ar.ts (1 module)
+[metro] Web Bundled 17ms packages/app/src/i18n/resources/es.ts (1 module)
+[metro] Web Bundled 16ms packages/app/src/i18n/resources/fr.ts (1 module)
+[metro] Web Bundled 18ms packages/app/src/i18n/resources/ja.ts (1 module)
+[metro] Web Bundled 20ms packages/app/src/i18n/resources/ko.ts (1 module)
+[metro] Web Bundled 14ms packages/app/src/i18n/resources/pt-BR.ts (1 module)
+[metro] Web Bundled 16ms packages/app/src/i18n/resources/ru.ts (1 module)
+[metro] Web Bundled 10ms packages/app/src/i18n/resources/zh-CN.ts (1 module)
+[metro] Web Bundled 344ms packages/app/src/plugins/lucide-catalog/catalog.ts (1904 modules)
+[metro] Web Bundled 50ms packages/app/src/desktop/attachments/desktop-attachment-store.ts (1 module)
+[metro] Web Bundled 58ms packages/app/src/desktop/attachments/desktop-attachment-bridge.ts (13 modules)
+[metro] Web Bundled 50ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (125 modules)
+[metro] Web Bundled 104ms packages/app/src/attachments/native/native-file-attachment-store.ts (79 modules)
+[metro] Web Bundled 14ms packages/highlight/dist/index.js (24 modules)
+[metro] Web Bundled 24ms packages/app/src/components/markdown/fence/mermaid/runtime/html.gen.ts (1 module)
+[metro] Web Bundled 23ms node_modules/katex/dist/katex.mjs (1 module)
+[metro] Web Bundled 6ms packages/app/src/components/markdown/katex-styles.web.ts (1 module)
+[metro] Web Bundled 1657ms packages/app/src/agent-embed/index.tsx (3772 modules)
+[metro] Web Bundled 6ms packages/app/src/utils/thinking-tone.native-pcm.ts (1 module)
+[metro] Web Bundled 6ms node_modules/barcode-detector/dist/es/index.js (1 module)
+[metro] Web Bundled 1157ms packages/app/src/components/terminal-pane.tsx (3140 modules)
+[metro] Web Bundled 1099ms packages/app/src/file-pane/pane.tsx (3167 modules)
+[metro] Web Bundled 995ms packages/app/src/panels/pull-request/content.tsx (3115 modules)
+[metro] Web Bundled 1054ms packages/app/src/panels/diff-panel-content.tsx (3054 modules)
+[metro] Web Bundled 1011ms packages/app/src/plugins/gallery/plugins-screen.tsx (2965 modules)
+[metro] Web Bundled 1065ms packages/app/src/plugins/gallery/plugin-screen.tsx (3138 modules)
+[metro] Web Bundled 1239ms packages/app/src/screens/settings-screen.tsx (3682 modules)
+[e2e] Metro warmed on port 37417
+(node:1277125) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:1281699) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1281699) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1281699) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[e2e] Worker 0 daemon started on port 37717, home: /tmp/paseo-e2e-worker-0-2RaP1q
+[metro] Web Bundled 198ms packages/app/index.ts (1 module)
+[metro] Web Bundled 6ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 136ms packages/app/src/file-pane/pane.tsx (1 module)
+  ✓  1 [browser] › e2e/browser/assistant-file-links.spec.ts:158:7 › Assistant file links › opens a file followed by a Korean particle in assistant prose (8.9s)
+[metro] Web Bundled 166ms packages/app/index.ts (1 module)
+[metro] Web Bundled 6ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 146ms packages/app/src/file-pane/pane.tsx (1 module)
+  ✓  2 [browser] › e2e/browser/assistant-file-links.spec.ts:178:7 › Assistant file links › opens a Codex file citation with spaces in the directory and filename (7.9s)
+[metro] Web Bundled 173ms packages/app/index.ts (1 module)
+[metro] Web Bundled 6ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 125ms packages/app/src/file-pane/pane.tsx (1 module)
+  ✓  3 [browser] › e2e/browser/assistant-file-links.spec.ts:202:7 › Assistant file links › opens the non-ASCII file named by an assistant markdown link (7.0s)
+[metro] Web Bundled 173ms packages/app/index.ts (1 module)
+[metro] Web Bundled 6ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 123ms packages/app/src/file-pane/pane.tsx (1 module)
+  ✓  4 [browser] › e2e/browser/assistant-file-links.spec.ts:221:9 › Assistant file links › opens literal and encoded percent filenames independently raw-first (7.6s)
+[metro] Web Bundled 172ms packages/app/index.ts (1 module)
+[metro] Web Bundled 9ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 136ms packages/app/src/file-pane/pane.tsx (1 module)
+  ✓  5 [browser] › e2e/browser/assistant-file-links.spec.ts:221:9 › Assistant file links › opens literal and encoded percent filenames independently href-first (6.6s)
+[metro] Web Bundled 162ms packages/app/index.ts (1 module)
+[metro] Web Bundled 6ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+  ✓  6 [browser] › e2e/browser/assistant-file-links.spec.ts:286:7 › Assistant file links › shows an absolute POSIX assistant file link relative to the workspace on hover (6.6s)
+[e2e] Worker 0 daemon stopped
+[e2e] Metro stopped
+
+  6 passed (1.3m)
+
+
+Final check with a fresh home directory
+=======================================
+E2E_RECORD_VIDEO=1 npm run test:e2e --workspace=@getpaseo/app -- e2e/browser/assistant-file-links.spec.ts --workers=1 --trace on --grep 'Codex file citation' --output=/tmp/paseo-pr-3158.9wbzJTbT/verified
+
+
+> @getpaseo/app@0.22.4 test:e2e
+> playwright test --project=browser e2e/browser/assistant-file-links.spec.ts --workers=1 --trace on --grep Codex file citation --output=/tmp/paseo-pr-3158.9wbzJTbT/verified
+
+[metro] Using src/app as the root directory for Expo Router.
+[metro] Waiting on http://localhost:45481
+[metro] An update for expo is available: 57.0.30 → ~57.0.34
+[metro] 14 other packages may need updating. Run npx expo install --check for details.
+[metro] Logs for your project will appear below.
+[metro] Web Bundled 3606ms packages/app/index.ts (4775 modules)
+[metro] Web Bundled 48ms packages/client/dist/daemon-client-relay-e2ee-transport.js (1 module)
+[metro] Web Bundled 18ms packages/app/src/i18n/resources/ar.ts (1 module)
+[metro] Web Bundled 17ms packages/app/src/i18n/resources/es.ts (1 module)
+[metro] Web Bundled 16ms packages/app/src/i18n/resources/fr.ts (1 module)
+[metro] Web Bundled 16ms packages/app/src/i18n/resources/ja.ts (1 module)
+[metro] Web Bundled 23ms packages/app/src/i18n/resources/ko.ts (1 module)
+[metro] Web Bundled 16ms packages/app/src/i18n/resources/pt-BR.ts (1 module)
+[metro] Web Bundled 17ms packages/app/src/i18n/resources/ru.ts (1 module)
+[metro] Web Bundled 12ms packages/app/src/i18n/resources/zh-CN.ts (1 module)
+[metro] Web Bundled 467ms packages/app/src/plugins/lucide-catalog/catalog.ts (1864 modules)
+[metro] Web Bundled 59ms packages/app/src/desktop/attachments/desktop-attachment-store.ts (1 module)
+[metro] Web Bundled 54ms packages/app/src/desktop/attachments/desktop-attachment-bridge.ts (41 modules)
+[metro] Web Bundled 46ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web Bundled 58ms packages/app/src/attachments/native/native-file-attachment-store.ts (21 modules)
+[metro] Web Bundled 13ms packages/highlight/dist/index.js (1 module)
+[metro] Web Bundled 24ms packages/app/src/components/markdown/fence/mermaid/runtime/html.gen.ts (1 module)
+[metro] Web Bundled 26ms node_modules/katex/dist/katex.mjs (1 module)
+[metro] Web Bundled 6ms packages/app/src/components/markdown/katex-styles.web.ts (1 module)
+[metro] Web Bundled 1502ms packages/app/src/agent-embed/index.tsx (3772 modules)
+[metro] Web Bundled 4ms packages/app/src/utils/thinking-tone.native-pcm.ts (1 module)
+[metro] Web Bundled 6ms node_modules/barcode-detector/dist/es/index.js (1 module)
+[metro] Web Bundled 1097ms packages/app/src/components/terminal-pane.tsx (3111 modules)
+[metro] Web Bundled 1931ms packages/app/src/file-pane/pane.tsx (3260 modules)
+[metro] Web Bundled 1583ms packages/app/src/panels/pull-request/content.tsx (3089 modules)
+[metro] Web Bundled 1498ms packages/app/src/panels/diff-panel-content.tsx (3269 modules)
+[metro] Web Bundled 1070ms packages/app/src/plugins/gallery/plugins-screen.tsx (2965 modules)
+[metro] Web Bundled 1283ms packages/app/src/plugins/gallery/plugin-screen.tsx (3139 modules)
+[metro] Web Bundled 2038ms packages/app/src/screens/settings-screen.tsx (3727 modules)
+[e2e] Metro warmed on port 45481
+(node:1334122) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:1339721) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1339721) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1339721) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[e2e] Worker 0 daemon started on port 45799, home: /tmp/paseo-e2e-worker-0-ETwwig
+[metro] Web Bundled 189ms packages/app/index.ts (1 module)
+[metro] Web Bundled 7ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 227ms packages/app/src/file-pane/pane.tsx (1 module)
+  ✓  1 [browser] › e2e/browser/assistant-file-links.spec.ts:178:7 › Assistant file links › opens a Codex file citation with spaces in the directory and filename (10.8s)
+[e2e] Worker 0 daemon stopped
+[e2e] Metro stopped
+
+  1 passed (50.3s)
+npm notice
+npm notice New major version of npm available! 10.9.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+
+Renderer and source preparation
+===============================
+npm exec --offline --workspace=@getpaseo/app -- vitest run src/components/markdown/renderer.test.ts src/components/markdown/source.test.ts --bail=1 --maxWorkers=1
+
+
+ RUN  v4.1.12 <checkout>/packages/app
+
+(node:1277319) [DEP0151] DeprecationWarning: Package <checkout>/node_modules/react-native-worklets/ has a "main" field set to "./lib/module/index", excluding the full filename and extension to the resolved file at "lib/module/index.js", imported from <checkout>/node_modules/react-native-reanimated/lib/module/initializers.js.
+ Automatic extension resolution of the "main" field is deprecated for ES modules.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:1277320) [DEP0151] DeprecationWarning: Package <checkout>/node_modules/react-native-worklets/ has a "main" field set to "./lib/module/index", excluding the full filename and extension to the resolved file at "lib/module/index.js", imported from <checkout>/node_modules/react-native-reanimated/lib/module/initializers.js.
+ Automatic extension resolution of the "main" field is deprecated for ES modules.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  2 passed (2)
+      Tests  344 passed (344)
+   Start at  23:57:19
+   Duration  11.42s (transform 14.59s, setup 108ms, import 21.15s, tests 716ms, environment 1ms)
+
+
+Chromium file download and preview
+==================================
+Ad hoc Playwright session using seedMockAgentWorkspace and a temporary host.
+
+(node:1309692) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[metro] Using src/app as the root directory for Expo Router.
+[metro] Waiting on http://localhost:36395
+[metro] An update for expo is available: 57.0.30 → ~57.0.34
+[metro] 14 other packages may need updating. Run npx expo install --check for details.
+[metro] Logs for your project will appear below.
+[metro] Web Bundled 2359ms packages/app/index.ts (4775 modules)
+[e2e] Worker 0 daemon started on port 40455, home: /tmp/paseo-e2e-worker-0-Z7JWnc
+Started Chromium 145.0.7632.6 web
+[metro] Web Bundled 163ms packages/app/index.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web Bundled 54ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 1637ms packages/app/src/file-pane/pane.tsx (3268 modules)
+PASS .pptx file 研究进展 中期汇报_16x9_2026年12月.pptx downloaded bytes match 34030
+[metro] Web Bundled 169ms packages/app/index.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 11ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web Bundled 152ms packages/app/src/file-pane/pane.tsx (1 module)
+PASS 中期 报告 (第二版).md href /tmp/paseo-pr-3158.9wbzJTbT/citation-4e0K9k/研究%20材料/中期%20报告%20%28第二版%29.md preview 已打开中文目录下的第二版报告。
+[metro] Web Bundled 167ms packages/app/index.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 15ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web Bundled 133ms packages/app/src/file-pane/pane.tsx (1 module)
+PASS Source #1%20.md href /tmp/paseo-pr-3158.9wbzJTbT/citation-4e0K9k/Research%20notes/Source%20%231%2520.md preview A literal percent sign and a hash are part of the name.
+[metro] Web Bundled 176ms packages/app/index.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 21ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web Bundled 138ms packages/app/src/file-pane/pane.tsx (1 module)
+PASS 使用说明 href guide.md preview 普通 Markdown 链接。
+[e2e] Worker 0 daemon stopped
+QA complete
+
+
+Linux desktop file menu and preview
+===================================
+Ad hoc Playwright session using seedMockAgentWorkspace and a temporary host.
+
+(node:1318148) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[metro] Using src/app as the root directory for Expo Router.
+[metro] Waiting on http://localhost:34557
+[metro] An update for expo is available: 57.0.30 → ~57.0.34
+[metro] 14 other packages may need updating. Run npx expo install --check for details.
+[metro] Logs for your project will appear below.
+[metro] Web Bundled 4861ms packages/app/index.ts (4722 modules)
+[e2e] Worker 0 daemon started on port 44459, home: /tmp/paseo-e2e-worker-0-4bGpmW
+Started Electron 44.12.2
+[metro] Web Bundled 176ms packages/app/index.ts (1 module)
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web Bundled 56ms packages/app/src/desktop/attachments/desktop-attachment-store.ts (1 module)
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 68ms packages/app/src/desktop/attachments/desktop-attachment-bridge.ts (1 module)
+Desktop shell ready
+[metro] Web Bundled 282ms packages/app/index.ts (1 module)
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 21ms packages/app/src/desktop/attachments/desktop-attachment-store.ts (1 module)
+[metro] Web Bundled 16ms packages/app/src/desktop/attachments/desktop-attachment-bridge.ts (1 module)
+[metro] Web  WARN  Cannot record touch end without a touch start.
+[metro]  Touch End: {"identifier":0,"pageX":483,"pageY":241,"timestamp":9735.899999976158}
+[metro]  Touch Bank: []
+PASS context menu copied exact file path /tmp/paseo-pr-3158.9wbzJTbT/citation-FNPVdh/研究 材料/中期 报告 (第二版).md
+[metro] Web Bundled 2197ms packages/app/src/file-pane/pane.tsx (3261 modules)
+PASS 中期 报告 (第二版).md href /tmp/paseo-pr-3158.9wbzJTbT/citation-FNPVdh/研究%20材料/中期%20报告%20%28第二版%29.md preview 已打开中文目录下的第二版报告。
+[metro] Web Bundled 158ms packages/app/index.ts (1 module)
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 26ms packages/app/src/desktop/attachments/desktop-attachment-store.ts (1 module)
+[metro] Web Bundled 22ms packages/app/src/desktop/attachments/desktop-attachment-bridge.ts (1 module)
+[metro] Web Bundled 270ms packages/app/src/file-pane/pane.tsx (1 module)
+PASS Source #1%20.md href /tmp/paseo-pr-3158.9wbzJTbT/citation-FNPVdh/Research%20notes/Source%20%231%2520.md preview A literal percent sign and a hash are part of the name.
+[metro] Web Bundled 157ms packages/app/index.ts (1 module)
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 8ms packages/app/src/desktop/attachments/desktop-attachment-store.ts (1 module)
+[metro] Web Bundled 110ms packages/app/src/file-pane/pane.tsx (1 module)
+[metro] Web Bundled 9ms packages/app/src/desktop/attachments/desktop-attachment-bridge.ts (1 module)
+PASS 使用说明 href guide.md preview 普通 Markdown 链接。
+[e2e] Worker 0 daemon stopped
+QA complete
+
+
+Touch-enabled Chromium at 390 x 844
+===================================
+Ad hoc Playwright session using seedMockAgentWorkspace and a temporary host.
+
+(node:1344827) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[metro] Using src/app as the root directory for Expo Router.
+[metro] Waiting on http://localhost:42867
+[metro] Logs for your project will appear below.
+[metro] Web Bundled 2316ms packages/app/index.ts (4775 modules)
+[e2e] Worker 0 daemon started on port 38633, home: /tmp/paseo-e2e-worker-0-ESfOWz
+Started Chromium 145.0.7632.6 compact
+[metro] Web Bundled 167ms packages/app/index.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web Bundled 55ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 2299ms packages/app/src/panels/diff-panel-content.tsx (3266 modules)
+[metro] Web Bundled 1648ms packages/app/src/file-pane/pane.tsx (3216 modules)
+PASS 中期 报告 (第二版).md href /tmp/paseo-pr-3158.9wbzJTbT/citation-rJI5pY/研究%20材料/中期%20报告%20%28第二版%29.md preview 已打开中文目录下的第二版报告。
+[metro] Web Bundled 178ms packages/app/index.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 10ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web Bundled 113ms packages/app/src/panels/diff-panel-content.tsx (1 module)
+[metro] Web Bundled 183ms packages/app/src/file-pane/pane.tsx (1 module)
+PASS Source #1%20.md href /tmp/paseo-pr-3158.9wbzJTbT/citation-rJI5pY/Research%20notes/Source%20%231%2520.md preview A literal percent sign and a hash are part of the name.
+[metro] Web Bundled 161ms packages/app/index.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 11ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web Bundled 107ms packages/app/src/panels/diff-panel-content.tsx (1 module)
+[metro] Web Bundled 121ms packages/app/src/file-pane/pane.tsx (1 module)
+PASS 使用说明 href guide.md preview 普通 Markdown 链接。
+[metro] Web Bundled 162ms packages/app/index.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 9ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web Bundled 108ms packages/app/src/panels/diff-panel-content.tsx (1 module)
+[metro] Web Bundled 115ms packages/app/src/file-pane/pane.tsx (1 module)
+PASS missing file: error and Retry are visible
+[e2e] Worker 0 daemon stopped
+QA complete
+
+
+Lint
+====
+npm run lint
+
+
+> paseo@0.22.4 lint
+> oxlint
+
+Found 0 warnings and 0 errors.
+Finished in 12.1s on 7981 files with 177 rules using 4 threads.
+
+
+Format check
+============
+npm run format:check
+
+
+> paseo@0.22.4 format:check
+> oxfmt --check .
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 11351ms on 8555 files using 4 threads.
+
+
+Rebuild local SDK declarations after syncing main
+=================================================
+npm run build:plugin
+
+
+> paseo@0.22.4 build:plugin
+> npm run build --workspace=@getpaseo/plugin
+
+
+> @getpaseo/plugin@0.22.4 build
+> tsc -p tsconfig.json --incremental false
+
+
+Pre-commit hooks including the full workspace type check
+========================================================
+npm run typecheck and staged file lint and format checks via Lefthook
+
+╭───────────────────────────────────╮
+│ lefthook v2.1.6  hook: pre-commit │
+╰───────────────────────────────────╯
+┃  format ❯ 
+
+
+> paseo@0.22.4 format:check:files
+> oxfmt --check packages/app/e2e/browser/assistant-file-links.spec.ts packages/app/src/components/markdown/images.ts packages/app/src/components/markdown/renderer.test.ts packages/app/src/components/markdown/renderer.tsx packages/app/src/components/markdown/source.test.ts packages/app/src/components/markdown/source.ts packages/app/src/components/message.tsx
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 34ms on 7 files using 4 threads.
+
+┃  lint ❯ 
+
+
+> paseo@0.22.4 lint
+> oxlint packages/app/e2e/browser/assistant-file-links.spec.ts packages/app/src/components/markdown/images.ts packages/app/src/components/markdown/renderer.test.ts packages/app/src/components/markdown/renderer.tsx packages/app/src/components/markdown/source.test.ts packages/app/src/components/markdown/source.ts packages/app/src/components/message.tsx
+
+Found 0 warnings and 0 errors.
+Finished in 444ms on 7 files with 177 rules using 4 threads.
+
+┃  typecheck ❯ 
+
+
+> paseo@0.22.4 typecheck
+> npm run typecheck --workspaces --if-present
+
+
+> @getpaseo/builtin-plugins@0.22.4 typecheck
+> tsgo -p tsconfig.json --noEmit
+
+
+> @getpaseo/expo-two-way-audio@0.22.4 typecheck
+> tsgo --noEmit
+
+
+> @getpaseo/highlight@0.22.4 pretypecheck
+> npm run generate
+
+
+> @getpaseo/highlight@0.22.4 generate
+> node scripts/generate-pierre-assets.mjs
+
+
+> @getpaseo/highlight@0.22.4 typecheck
+> tsgo --noEmit
+
+
+> @getpaseo/plugin@0.22.4 typecheck
+> tsgo --noEmit && npm run typecheck:examples
+
+
+> @getpaseo/plugin@0.22.4 typecheck:examples
+> npm --prefix ../../plugin-examples/markdown-panel install --ignore-scripts --no-audit --no-fund && tsgo -p tsconfig.examples.json --noEmit
+
+
+up to date in 166ms
+
+> @getpaseo/protocol@0.22.4 pretypecheck
+> npm run generate:validators
+
+
+> @getpaseo/protocol@0.22.4 generate:validators
+> node scripts/generate-validation-aot.mjs
+
+generated src/generated/validation/ws-outbound.aot.ts: envelope + 322 session message validators; src/generated/validation/message-defaults.ts: 57 outbound + 11 inbound default tables
+
+> @getpaseo/protocol@0.22.4 typecheck
+> tsgo --noEmit
+
+
+> @getpaseo/workflows@0.3.0 typecheck
+> tsgo --noEmit && tsgo -p tsconfig.typecheck.json --noEmit
+
+
+> @getpaseo/client@0.22.4 typecheck
+> tsgo --noEmit
+
+
+> @getpaseo/server@0.22.4 typecheck
+> tsgo -p tsconfig.server.typecheck.json --noEmit && tsgo -p tsconfig.server.schema-tests.json --noEmit
+
+
+> @getpaseo/app@0.22.4 typecheck
+> tsgo --noEmit
+
+
+> @getpaseo/relay@0.22.4 typecheck
+> tsgo --noEmit
+
+
+> @getpaseo/website@0.22.4 typecheck
+> tsgo --noEmit
+
+
+> @getpaseo/desktop@0.22.4 typecheck
+> tsgo --noEmit -p tsconfig.json
+
+
+> @getpaseo/cli@0.22.4 typecheck
+> tsgo --noEmit
+
+
+                                      
+  ────────────────────────────────────
+summary: (done in 56.26 seconds)      
+✓ format (0.23 seconds)
+✓ lint (0.58 seconds)
+✓ typecheck (56.22 seconds)
+[fix/codex-file-citations c02661887] fix(app): render Codex file citations as file links
+ 7 files changed, 153 insertions(+), 9 deletions(-)
