@@ -1,0 +1,240 @@
+Paseo 0.23.0 development build, Ubuntu 24.04.5 LTS, Node 22.20.0
+Base ca1faf72251979e7ac77e465c72ee6c4fb4021c1
+Fix  974a8a6005241b67104317020125a5dd8851abf0
+
+Before the fix, with the regression tests added
+$ npm exec --workspace=@getpaseo/app -- vitest run src/file-explorer/directory-listings.test.ts --bail=1 --maxWorkers=1
+
+ RUN  v4.1.12 <checkout>/packages/app
+
+ ❯ |unit| src/file-explorer/directory-listings.test.ts (20 tests | 1 failed) 10ms
+     × evicts a missing folder on Refresh without masking a sibling's access error 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| src/file-explorer/directory-listings.test.ts > directory listings across Refresh > evicts a missing folder on Refresh without masking a sibling's access error
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/file-explorer/directory-listings.test.ts:132:51
+    130|     });
+    131|
+    132|     expect(model.state().directories.has("docs")).toBe(false);
+       |                                                   ^
+    133|     expect(model.state().lastError).toBe("EACCES: denied");
+    134|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (20)
+   Start at  10:04:27
+   Duration  225ms (transform 88ms, setup 56ms, import 64ms, tests 10ms, environment 0ms)
+
+
+$ CI=1 EXPO_OFFLINE=1 E2E_RECORD_VIDEO=1 npm run test:e2e --workspace=@getpaseo/app -- e2e/browser/file-explorer-tree.spec.ts --workers=1 --max-failures=1 -g 'drops an expanded folder' --output=<web-before>
+  1) [browser] › e2e/browser/file-explorer-tree.spec.ts:182:7 › file explorer collapse and refresh › Files Refresh drops an expanded folder deleted outside Paseo 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator: getByRole('button', { name: 'Refresh files', exact: true })
+    Expected: enabled
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeEnabled" with timeout 10000ms
+      - waiting for getByRole('button', { name: 'Refresh files', exact: true })
+
+
+      60 |   const refresh = page.getByRole("button", { name: "Refresh files", exact: true });
+      61 |   await refresh.click();
+    > 62 |   await expect(refresh).toBeEnabled();
+         |                         ^
+      63 | }
+      64 |
+      65 | async function rightClickExplorerEmptyArea(page: Page): Promise<void> {
+        at refreshFiles (<checkout>/packages/app/e2e/browser/file-explorer-tree.spec.ts:62:25)
+        at <checkout>/packages/app/e2e/browser/file-explorer-tree.spec.ts:193:5
+
+
+Electron under Xvfb, before the fix. PASS means both expected errors appeared.
+Fixture /tmp/files-refresh-Or6uLM/demo
+Isolated daemon ready
+Files panel ready { x: 1040, y: 108, width: 320, height: 792 } { x: 1335, y: 43.5, width: 20, height: 20 }
+Expanded assets, docs, docs/drafts
+Removed docs/ and created assets/NEW.md outside Paseo
+Refresh: ENOENT: no such file or directory, stat '/tmp/files-refresh-Or6uLM/demo/docs'
+Retry restored the tree
+Second refresh: ENOENT: no such file or directory, stat '/tmp/files-refresh-Or6uLM/demo/docs'
+PASS
+
+After the fix
+$ npm exec --workspace=@getpaseo/app -- vitest run src/file-explorer/directory-listings.test.ts --bail=1 --maxWorkers=1
+
+ RUN  v4.1.12 <checkout>/packages/app
+
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  10:07:28
+   Duration  231ms (transform 87ms, setup 54ms, import 64ms, tests 16ms, environment 0ms)
+
+
+$ CI=1 EXPO_OFFLINE=1 E2E_RECORD_VIDEO=1 npm run test:e2e --workspace=@getpaseo/app -- e2e/browser/file-explorer-tree.spec.ts --workers=1 --max-failures=1 -g 'file explorer collapse and refresh' --retries=0 --output=<web-after>
+  ✓  1 [browser] › e2e/browser/file-explorer-tree.spec.ts:147:7 › file explorer collapse and refresh › collapses an image folder and refreshes neighboring folder contents (4.6s)
+  ✓  2 [browser] › e2e/browser/file-explorer-tree.spec.ts:182:7 › file explorer collapse and refresh › Files Refresh drops an expanded folder deleted outside Paseo (3.8s)
+  ✓  3 [browser] › e2e/browser/file-explorer-tree.spec.ts:207:7 › file explorer collapse and refresh › Files Refresh ignores an old reply for a folder collapsed while loading (3.7s)
+  ✓  4 [browser] › e2e/browser/file-explorer-tree.spec.ts:228:7 › file explorer collapse and refresh › Files Refresh preserves expanded folders while their saved view is restoring (4.8s)
+  4 passed (41.0s)
+
+Electron under Xvfb, after the fix
+Fixture /tmp/files-refresh-keFckU/demo
+Isolated daemon ready
+Files panel ready { x: 1040, y: 108, width: 320, height: 792 } { x: 1335, y: 43.5, width: 20, height: 20 }
+Expanded assets, docs, docs/drafts
+Removed docs/ and created assets/NEW.md outside Paseo
+Refresh: docs removed, assets/NEW.md visible
+Second refresh: tree remains usable
+Recreated both folders: collapsed, fresh contents on expand
+PASS
+
+Daemon listing errors across all clicks in the Electron run, after the fix (host, local checkout path and connection identifiers redacted)
+{"level":50,"time":1798470463552,"pid":1693494,"hostname":"[redacted]","daemonVersion":"0.23.0","module":"bootstrap","module":"websocket-server","connectionId":"[redacted]","transport":"direct","peer":"local_ipc","host":"localhost","clientId":"[redacted]","module":"session","module":"session","clientId":"[redacted]","sessionId":"[redacted]","err":{"type":"Error","message":"ENOENT: no such file or directory, stat '/tmp/files-refresh-keFckU/demo/docs'","stack":"Error: ENOENT: no such file or directory, stat '/tmp/files-refresh-keFckU/demo/docs'\n    at async Object.stat (node:internal/fs/promises:1039:18)\n    at async listDirectoryEntries (<checkout>/packages/server/src/server/file-explorer/service.ts:177:17)\n    at async WorkspaceFilesSession.handleFileExplorerRequest (<checkout>/packages/server/src/server/session/files/workspace-files-session.ts:314:24)\n    at async Session.dispatchInboundMessage (<checkout>/packages/server/src/server/session.ts:3644:18)\n    at async Session.handleRequest (<checkout>/packages/server/src/server/session.ts:3210:14)\n    at async SessionDelivery.request (<checkout>/packages/server/src/server/session/owned-subscriptions/index.ts:270:7)\n    at async VoiceAssistantWebSocketServer.dispatchSessionMessage (<checkout>/packages/server/src/server/websocket-server.ts:5415:7)","errno":-2,"code":"ENOENT","syscall":"stat","path":"/tmp/files-refresh-keFckU/demo/docs"},"cwd":"/tmp/files-refresh-keFckU/demo","path":"docs","msg":"Failed to fulfill file explorer request for workspace /tmp/files-refresh-keFckU/demo"}
+{"level":50,"time":1798470463571,"pid":1693494,"hostname":"[redacted]","daemonVersion":"0.23.0","module":"bootstrap","module":"websocket-server","connectionId":"[redacted]","transport":"direct","peer":"local_ipc","host":"localhost","clientId":"[redacted]","module":"session","module":"session","clientId":"[redacted]","sessionId":"[redacted]","err":{"type":"Error","message":"ENOENT: no such file or directory, stat '/tmp/files-refresh-keFckU/demo/docs/drafts'","stack":"Error: ENOENT: no such file or directory, stat '/tmp/files-refresh-keFckU/demo/docs/drafts'\n    at async Object.stat (node:internal/fs/promises:1039:18)\n    at async listDirectoryEntries (<checkout>/packages/server/src/server/file-explorer/service.ts:177:17)\n    at async WorkspaceFilesSession.handleFileExplorerRequest (<checkout>/packages/server/src/server/session/files/workspace-files-session.ts:314:24)\n    at async Session.dispatchInboundMessage (<checkout>/packages/server/src/server/session.ts:3644:18)\n    at async Session.handleRequest (<checkout>/packages/server/src/server/session.ts:3210:14)\n    at async SessionDelivery.request (<checkout>/packages/server/src/server/session/owned-subscriptions/index.ts:270:7)\n    at async VoiceAssistantWebSocketServer.dispatchSessionMessage (<checkout>/packages/server/src/server/websocket-server.ts:5415:7)","errno":-2,"code":"ENOENT","syscall":"stat","path":"/tmp/files-refresh-keFckU/demo/docs/drafts"},"cwd":"/tmp/files-refresh-keFckU/demo","path":"docs/drafts","msg":"Failed to fulfill file explorer request for workspace /tmp/files-refresh-keFckU/demo"}
+
+$ npm run lint
+
+> paseo@0.23.0 lint
+> oxlint
+
+Found 0 warnings and 0 errors.
+Finished in 11.0s on 8339 files with 177 rules using 40 threads.
+
+$ npm run format:files -- packages/app/e2e/browser/file-explorer-tree.spec.ts packages/app/src/file-explorer/directory-listings.test.ts packages/app/src/file-explorer/directory-listings.ts packages/app/src/file-explorer/workspace-tree.ts
+
+> paseo@0.23.0 format:files
+> oxfmt packages/app/e2e/browser/file-explorer-tree.spec.ts packages/app/src/file-explorer/directory-listings.test.ts packages/app/src/file-explorer/directory-listings.ts packages/app/src/file-explorer/workspace-tree.ts
+
+Finished in 153ms on 4 files using 40 threads.
+
+Git pre-commit checks
+╭───────────────────────────────────╮
+│ lefthook v2.1.6  hook: pre-commit │
+╰───────────────────────────────────╯
+┃  format ❯ 
+
+
+> paseo@0.23.0 format:check:files
+> oxfmt --check packages/app/e2e/browser/file-explorer-tree.spec.ts packages/app/src/file-explorer/directory-listings.test.ts packages/app/src/file-explorer/directory-listings.ts packages/app/src/file-explorer/workspace-tree.ts
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 174ms on 4 files using 40 threads.
+
+┃  lint ❯ 
+
+
+> paseo@0.23.0 lint
+> oxlint packages/app/e2e/browser/file-explorer-tree.spec.ts packages/app/src/file-explorer/directory-listings.test.ts packages/app/src/file-explorer/directory-listings.ts packages/app/src/file-explorer/workspace-tree.ts
+
+Found 0 warnings and 0 errors.
+Finished in 270ms on 4 files with 177 rules using 40 threads.
+
+┃  typecheck ❯ 
+
+
+> paseo@0.23.0 typecheck
+> npm run typecheck --workspaces --if-present
+
+
+> @getpaseo/builtin-plugins@0.23.0 typecheck
+> tsgo -p tsconfig.json --noEmit
+
+
+> @getpaseo/expo-two-way-audio@0.23.0 typecheck
+> tsgo --noEmit
+
+
+> @getpaseo/highlight@0.23.0 pretypecheck
+> npm run generate
+
+
+> @getpaseo/highlight@0.23.0 generate
+> node scripts/generate-pierre-assets.mjs
+
+
+> @getpaseo/highlight@0.23.0 typecheck
+> tsgo --noEmit
+
+
+> @getpaseo/plugin@0.23.0 typecheck
+> tsgo --noEmit && npm run typecheck:examples
+
+
+> @getpaseo/plugin@0.23.0 typecheck:examples
+> npm --prefix ../../plugin-examples/markdown-panel install --ignore-scripts --no-audit --no-fund && tsgo -p tsconfig.examples.json --noEmit
+
+
+added 22 packages in 613ms
+
+> @getpaseo/protocol@0.23.0 pretypecheck
+> npm run generate:validators
+
+
+> @getpaseo/protocol@0.23.0 generate:validators
+> node scripts/generate-validation-aot.mjs
+
+generated src/generated/validation/ws-outbound.aot.ts: envelope + 327 session message validators; src/generated/validation/message-defaults.ts: 57 outbound + 11 inbound default tables
+
+> @getpaseo/protocol@0.23.0 typecheck
+> tsgo --noEmit
+
+
+> @getpaseo/workflows@0.4.0 typecheck
+> tsgo --noEmit && tsgo -p tsconfig.typecheck.json --noEmit
+
+
+> @getpaseo/client@0.23.0 typecheck
+> tsgo --noEmit
+
+
+> @getpaseo/server@0.23.0 typecheck
+> tsgo -p tsconfig.server.typecheck.json --noEmit && tsgo -p tsconfig.server.schema-tests.json --noEmit
+
+
+> @getpaseo/app@0.23.0 typecheck
+> tsgo --noEmit
+
+
+> @getpaseo/relay@0.23.0 typecheck
+> tsgo --noEmit
+
+
+> @getpaseo/website@0.23.0 typecheck
+> tsgo --noEmit
+
+
+> @getpaseo/desktop@0.23.0 typecheck
+> tsgo --noEmit -p tsconfig.json
+
+
+> @getpaseo/cli@0.23.0 typecheck
+> tsgo --noEmit
+
+
+                                      
+  ────────────────────────────────────
+summary: (done in 41.65 seconds)      
+✓ format (0.36 seconds)
+✓ lint (0.41 seconds)
+✓ typecheck (41.62 seconds)
+[fix/files-refresh-deleted-folder 974a8a600] fix(app): keep Files usable when an expanded directory disappears on refresh
+ 4 files changed, 68 insertions(+), 4 deletions(-)
